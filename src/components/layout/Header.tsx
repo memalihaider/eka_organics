@@ -11,17 +11,14 @@ import { Bag, Close, Menu, Search } from "../Icons";
 import { useStore } from "../store/StoreProvider";
 
 const NAV = [
-  { href: "/shop", label: "Shop All" },
-  { href: "/shop?stage=midlife", label: "Women 40+" },
-  { href: "/shop?stage=pregnancy", label: "Pregnancy" },
-  { href: "/shop?stage=postpartum", label: "Postpartum" },
-  { href: "/shop?stage=baby", label: "Baby" },
-  { href: "/shop?stage=body", label: "Body Care" },
-  { href: "/shop?stage=sets", label: "Gift Sets" },
+  { href: "/shop", label: "Shop" },
+  { href: "/products/nabhi-oil", label: "Nabhi Kund Oil" },
+  { href: "/story", label: "Our Story" },
+  { href: "/faq", label: "FAQs" },
 ];
 
 const MESSAGES = [
-  <>Introducing <b>Nabhi Ritual Oil</b> — a quiet nightly ritual for women 40+</>,
+  <>Now featuring <b>Nabhi Kund Oil</b>, <b>Daily Ritual Body Oil</b> &amp; <b>Postpartum Belly Oil</b></>,
   <>Complimentary Pan-India shipping on orders above ₹999</>,
   <>Cash on Delivery available · Easy 7-day returns</>,
 ];
@@ -66,7 +63,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
 }
 
 export default function Header() {
-  const { totals, ready, bump, drawer, openDrawer, openModal } = useStore();
+  const { totals, ready, bump, drawer, openDrawer } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
@@ -94,12 +91,11 @@ export default function Header() {
               {NAV.slice(1).map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
             </nav>
           </div>
-          <Link href="/" className="logo" aria-label="Eka Organics home">
-            <Image src="/img/wordmark-dark.png" alt="eka organics" width={591} height={387} priority />
+          <Link href="/" className="logo" aria-label="Kira Organics home">
+            <Image src="/img/wordmark-dark.png" alt="kira organics" width={591} height={387} priority />
           </Link>
           <div className="header__right">
-            <Link className="nav-link hide-md" href="/story">Our Story</Link>
-            <button className="nav-link hide-md quiz-link" onClick={() => openModal({ kind: "quiz" })}>Find Your Ritual</button>
+            <Link className="nav-link hide-md" href="/shop">Shop</Link>
             <button className="icon-btn" id="searchOpen" onClick={() => setSearchOpen((s) => !s)} aria-label="Search"><Search /></button>
             <button className="icon-btn" onClick={() => openDrawer("cart")} aria-label={`Open bag, ${count} items`}>
               <Bag />
@@ -112,14 +108,13 @@ export default function Header() {
 
       <aside className={`drawer drawer--left${drawer === "menu" ? " open" : ""}`} aria-hidden={drawer !== "menu"} inert={drawer !== "menu"}>
         <div className="drawer__head">
-          <Image src="/img/wordmark-dark.png" alt="eka organics" width={591} height={387} className="drawer__logo" style={{ width: "auto" }} />
+          <Image src="/img/wordmark-dark.png" alt="kira organics" width={591} height={387} className="drawer__logo" style={{ width: "auto" }} />
           <button className="icon-btn" onClick={() => openDrawer(null)} aria-label="Close menu"><Close /></button>
         </div>
         <nav className="mnav">
-          {[...NAV, { href: "/story", label: "Our Story" }].map((n) => (
+          {NAV.map((n) => (
             <Link key={n.label} href={n.href} onClick={() => openDrawer(null)}>{n.label}</Link>
           ))}
-          <button onClick={() => openModal({ kind: "quiz" })}>Find Your Ritual →</button>
         </nav>
         <div className="mnav__foot">
           <p>Need help choosing?</p>

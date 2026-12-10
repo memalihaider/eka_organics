@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FAQ, PRODUCT_MAP, whatsappUrl } from "@/lib/data";
+import { FAQ, catalogProducts, whatsappUrl } from "@/lib/data";
 import { FaqList } from "@/components/Sections";
 
-export const metadata: Metadata = { title: "FAQs", description: "Nabhi oil, ingredients, delivery, Cash on Delivery and returns — your questions about Eka Organics, answered." };
+export const metadata: Metadata = { title: "FAQs", description: "Nabhi Kund Oil, Daily Ritual Body Oil, Postpartum Belly Oil, delivery and returns — your questions about Kira Organics, answered." };
 
 export default function Faq() {
-  const nabhi = PRODUCT_MAP["nabhi-ritual-oil"].faq ?? [];
-  const groups: [string, [string, string][]][] = [["Nabhi Ritual Oil", nabhi], ["Orders, ingredients & care", FAQ]];
+  const products = catalogProducts().filter((p) => p.faq?.length);
+  const productFaqs = products.flatMap((p) => p.faq ?? []);
+  const groups: [string, [string, string][]][] = [
+    ...products.map((p): [string, [string, string][]] => [p.name, p.faq!]),
+    ["Orders, ingredients & care", FAQ],
+  ];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [...nabhi, ...FAQ].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    mainEntity: [...productFaqs, ...FAQ].map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
   return (
     <>

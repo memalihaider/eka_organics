@@ -10,7 +10,7 @@ import ProductThumb from "../ProductThumb";
 import { Close, Gift } from "../Icons";
 import { useStore } from "./StoreProvider";
 
-const UPSELLS = ["nabhi-kund-oil", "nabhi-ritual-oil", "bloom-belly-oil", "malish-baby-oil", "nurture-nursing-balm", "soothe-baby-balm", "velvet-belly-butter", "baby-ubtan"];
+const UPSELLS = ["nabhi-oil", "daily-ritual-body-oil", "postpartum-belly-oil"];
 
 export function ShippingMeter({ t }: { t: Totals }) {
   const max = CONFIG.giftAt * 1.08;
@@ -76,8 +76,8 @@ export default function CartDrawer() {
             <div className="empty">
               <Image src="/img/monogram-dark.png" alt="" width={220} height={200} />
               <h4>Your bag is empty</h4>
-              <p>Begin with our signature Bloom Belly Oil — loved through every trimester.</p>
-              <Link className="btn" href="/products/bloom-belly-oil" onClick={close}>Shop Bloom Belly Oil</Link>
+              <p>Begin with Nabhi Kund Oil — our women&apos;s night ritual.</p>
+              <Link className="btn" href="/shop" onClick={close}>Shop Kira Organics</Link>
             </div>
           ) : (
             <>

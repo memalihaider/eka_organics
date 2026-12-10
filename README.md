@@ -1,6 +1,6 @@
-# Eka Organics — Storefront (Next.js)
+# Kira Organics — Storefront (Next.js)
 
-Luxury D2C storefront for Eka Organics: Ayurvedic, organic care for pregnancy, postpartum and babies.
+Luxury D2C storefront for Kira Organics: botanical oils for women's night, daily, and postpartum rituals.
 Built with **Next.js 16 (App Router) + React 19 + TypeScript**. It has no CSS framework. The design system lives in `src/app/globals.css`.
 
 ## Run
@@ -10,7 +10,7 @@ npm run dev          # http://localhost:3000
 npm run build && npm start   # production
 npm run typecheck
 ```
-Set `NEXT_PUBLIC_SITE_URL` (for example `https://ekaorganics.in`) in production. It is used for SEO metadata, the sitemap and robots.txt.
+Set `NEXT_PUBLIC_SITE_URL` (for example `https://kiraorganics.in`) in production. It is used for SEO metadata, the sitemap and robots.txt.
 
 ## Structure
 ```

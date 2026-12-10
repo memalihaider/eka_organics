@@ -45,8 +45,9 @@ export default async function ProductPage({ params }: { params: Params }) {
   const related = catalogProducts().filter((x) => x.id !== id && (x.stage === p.stage || p.includes?.includes(x.id))).slice(0, 4);
   const pair = PAIRS[id] ? PRODUCT_MAP[PAIRS[id]] : undefined;
   const brand = productBrand(p);
-  const scoped = p.id === "nabhi-kund-oil" ? " pdp--nabhi-kund" : "";
+  const scoped = p.id === "nabhi-oil" ? " pdp--nabhi-oil" : "";
   const hasRich = !!(p.overview || p.features || p.specs);
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kiraorganics.in";
 
   const offers = p.variants
     .filter((v) => v.price > 0)
@@ -57,7 +58,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       price: v.price,
       priceCurrency: "INR",
       availability: v.stock === 0 ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-      url: `https://ekaorganics.in/products/${p.id}`,
+      url: `${site}/products/${p.id}`,
       seller: { "@type": "Organization", name: STORE_BRAND },
     }));
 
@@ -78,9 +79,9 @@ export default async function ProductPage({ params }: { params: Params }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://ekaorganics.in/" },
-        { "@type": "ListItem", position: 2, name: STAGES[p.stage].name, item: `https://ekaorganics.in/shop?stage=${p.stage}` },
-        { "@type": "ListItem", position: 3, name: p.name, item: `https://ekaorganics.in/products/${p.id}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+        { "@type": "ListItem", position: 2, name: STAGES[p.stage].name, item: `${site}/shop?stage=${p.stage}` },
+        { "@type": "ListItem", position: 3, name: p.name, item: `${site}/products/${p.id}` },
       ],
     },
     ...(p.faq ? [{
@@ -143,10 +144,9 @@ export default async function ProductPage({ params }: { params: Params }) {
       {p.ingredients && (
         <section className="section" style={{ paddingTop: 0 }}><div className="container">
           <div className="sec-head"><div><p className="eyebrow">— Ingredients —</p><h2 className="h-lg">What&apos;s inside, <em>and why</em></h2></div></div>
-          {p.id === "nabhi-kund-oil" && (
+          {p.id === "nabhi-oil" && (
             <p className="lead" style={{ maxWidth: 640, marginBottom: 24 }}>
-              Seven oils identified on the manufacturer brochure. The blend is marketed as 19 natural ingredients;
-              the remaining names will appear here once the manufacturer supplies a verified complete list.
+              Seven oils identified on the manufacturer brochure. Remaining names will appear here once the manufacturer supplies a verified complete list.
             </p>
           )}
           <div className="ing-table" role="table" aria-label={`${p.name} ingredients`}>

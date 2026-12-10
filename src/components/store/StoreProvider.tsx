@@ -30,8 +30,8 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 
 export const storage = {
-  get<T>(k: string, d: T): T { try { const v = localStorage.getItem("eka_" + k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } },
-  set(k: string, v: unknown) { try { localStorage.setItem("eka_" + k, JSON.stringify(v)); } catch { /* private mode */ } },
+  get<T>(k: string, d: T): T { try { const v = localStorage.getItem("kira_" + k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } },
+  set(k: string, v: unknown) { try { localStorage.setItem("kira_" + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
 
 export function StoreProvider({ children }: { children: ReactNode }) {

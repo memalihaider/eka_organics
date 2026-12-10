@@ -5,78 +5,31 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCT_MAP, STAGES, isPurchasable, variantLabel } from "@/lib/data";
 import { inr } from "@/lib/format";
-import ProductArt from "../ProductArt";
 import ProductThumb from "../ProductThumb";
 import { Close } from "../Icons";
 import { storage, useStore } from "./StoreProvider";
 
 /* ---------------------------------------------------------------- Quiz */
-type Opt = [key: string, title: string, sub: string];
-const STAGE_OPTS: Opt[] = [
-  ["mid", "40 and beyond", "A calming ritual for mature skin"],
-  ["preg1", "Expecting · First trimester", "Weeks 1–12"], ["preg2", "Expecting · 2nd or 3rd trimester", "Weeks 13–40"],
-  ["post", "Newly postpartum", "The first 3 months"], ["baby", "Caring for my little one", "Newborn to 3 years"],
-];
-const NEEDS: Record<string, Opt[]> = {
-  mid: [["winddown", "Winding down at night", "A deliberate pause before sleep"], ["dryabd", "Dry abdominal skin", "Gentle, non-sticky nourishment"], ["sensitive", "A low-fragrance routine", "Soft aroma, no added camphor"], ["hairmid", "Scalp & hair care", "A nourishing weekly oiling"]],
-  preg1: [["prevent", "Preparing skin early", "Gentle, daily nourishment"], ["dry", "Dry, tight-feeling skin", "Comfort for changing skin"]],
-  preg2: [["marks", "Soft, supple skin", "As your belly grows"], ["dry", "Tight-feeling belly skin", "Deep overnight nourishment"]],
-  post: [["recovery", "The forty-day ritual", "Warming Sutika massage"], ["hair", "Scalp & hair care", "A nourishing scalp oiling"], ["nursing", "Nursing comfort", "Dry, delicate skin"], ["marks", "Continued belly care", "Soft, nourished skin"]],
-  baby: [["malish", "Daily malish", "Massage & bonding"], ["nappy", "Nappy area & dry patches", "Calm, protected skin"], ["bath", "Gentle, soap-free bath", "For 6 months+"]],
-};
-const GIFT_OPTS: Opt[] = [["me", "For me", "Building my own ritual"], ["gift", "A gift", "Baby shower or new-mother gift"]];
-const REC: Record<string, string[]> = {
-  winddown: ["nabhi-ritual-oil"], dryabd: ["nabhi-ritual-oil", "velvet-belly-butter"], sensitive: ["nabhi-ritual-oil"], hairmid: ["nabhi-ritual-oil", "mama-hair-elixir"],
-  prevent: ["bloom-belly-oil"], dry: ["velvet-belly-butter", "bloom-belly-oil"], marks: ["bloom-belly-oil", "velvet-belly-butter"],
-  recovery: ["sutika-postpartum-oil", "nurture-nursing-balm"], hair: ["mama-hair-elixir", "sutika-postpartum-oil"], nursing: ["nurture-nursing-balm", "sutika-postpartum-oil"],
-  malish: ["malish-baby-oil", "soothe-baby-balm"], nappy: ["soothe-baby-balm", "malish-baby-oil"], bath: ["baby-ubtan", "malish-baby-oil"],
-};
-const GIFT_SET: Record<string, string> = { mid: "nabhi-ritual-oil", preg1: "nine-month-ritual", preg2: "nine-month-ritual", post: "welcome-home-hamper", baby: "first-malish-kit" };
-
 function Quiz() {
-  const { add, openModal } = useStore();
-  const [ans, setAns] = useState<string[]>([]);
-  const steps = [
-    { q: "Where are you in your journey?", opts: STAGE_OPTS },
-    { q: "What would you most like support with?", opts: NEEDS[ans[0]] ?? [] },
-    { q: "Is this for you, or a gift?", opts: GIFT_OPTS },
-  ];
-  const step = ans.length;
-
-  if (step >= steps.length) {
-    const [stage, need, gift] = ans;
-    let ids = REC[need] ?? ["bloom-belly-oil"];
-    if (gift === "gift") ids = [...new Set([GIFT_SET[stage], ids[0]])];
-    const ps = ids.map((i) => PRODUCT_MAP[i]);
-    const total = ps.reduce((s, p) => s + p.variants[0].price, 0);
-    return (
-      <div className="quiz">
-        <p className="eyebrow">— Your Eka ritual —</p>
-        <h3>Curated <em style={{ color: "var(--taupe)" }}>for you</em></h3>
-        <div className="quiz__result">
-          {ps.map((p) => (
-            <div className="card" key={p.id}>
-              <Link className="card__media" href={`/products/${p.id}`} onClick={() => openModal(null)}><ProductArt p={p} /></Link>
-              <div className="card__body"><span className="card__name">{p.name}</span><span className="card__sub">{p.sub}</span><span className="price">{inr(p.variants[0].price)}</span></div>
-            </div>
-          ))}
-        </div>
-        <button className="btn" onClick={() => ids.forEach((id, n) => add(id, 0, 1, { open: n === ids.length - 1 }))}>Add ritual to bag · {inr(total)}</button>
-        <button className="quiz__back" onClick={() => setAns([])}>↺ Start again</button>
-      </div>
-    );
-  }
-
-  const s = steps[step];
+  const { openModal } = useStore();
+  const p = PRODUCT_MAP["nabhi-oil"];
+  if (!p) return null;
   return (
     <div className="quiz">
-      <div className="quiz__top"><span className="kicker">Step {step + 1} of {steps.length}</span><span className="quiz__bar"><i style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></span></div>
-      <p className="eyebrow">— Find your ritual —</p>
-      <h3>{s.q}</h3>
-      <div className="quiz__opts">
-        {s.opts.map(([k, a, b]) => <button key={k} className="quiz__opt" onClick={() => setAns([...ans, k])}><b>{a}</b><span>{b}</span></button>)}
+      <p className="eyebrow">— Your Kira ritual —</p>
+      <h3>Start with <em style={{ color: "var(--taupe)" }}>Nabhi Kund Oil</em></h3>
+      <p style={{ color: "var(--muted)", marginBottom: 20 }}>{p.sub}. {p.benefits[0]}.</p>
+      <div className="quiz__result">
+        <div className="card">
+          <Link className="card__media" href={`/products/${p.id}`} onClick={() => openModal(null)}><ProductThumb p={p} sizes="280px" /></Link>
+          <div className="card__body">
+            <span className="card__name">{p.name}</span>
+            <span className="card__sub">{p.sub}</span>
+            <span className="price">{p.variants[0].price > 0 ? inr(p.variants[0].price) : "View packs"}</span>
+          </div>
+        </div>
       </div>
-      {step > 0 && <button className="quiz__back" onClick={() => setAns(ans.slice(0, -1))}>← Back</button>}
+      <Link className="btn" href={`/products/${p.id}`} onClick={() => openModal(null)}>View Nabhi Kund Oil</Link>
     </div>
   );
 }
@@ -126,8 +79,8 @@ function Welcome() {
     <div className="pop">
       <div className="pop__media" />
       <div className="pop__copy">
-        <p className="eyebrow">— Welcome to Eka —</p>
-        <h3 className="h-md">Join <b>the Eka Circle</b></h3>
+        <p className="eyebrow">— Welcome to Kira —</p>
+        <h3 className="h-md">Join <b>the Kira Circle</b></h3>
         <p style={{ color: "var(--muted)" }}>Receive our Ritual Guide — gentle Ayurvedic practices for every chapter — and complimentary shipping on your first order.</p>
         {done ? (
           <><div className="code-box">WELCOME</div><p style={{ fontSize: 13, color: "var(--muted)", marginTop: 10, textAlign: "center" }}>Complimentary shipping is applied to your bag. Your guide is on its way.</p></>

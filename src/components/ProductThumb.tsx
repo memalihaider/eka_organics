@@ -7,7 +7,6 @@ export default function ProductThumb({
   p,
   tone,
   alt,
-  fill,
   sizes = "120px",
   className,
 }: {
@@ -20,22 +19,15 @@ export default function ProductThumb({
 }) {
   const img = p.images?.[0];
   if (img) {
-    if (fill) {
-      return (
-        <span className={className} style={{ position: "relative", display: "block", width: "100%", height: "100%" }}>
-          <Image src={img.src} alt={img.alt || p.name} fill sizes={sizes} style={{ objectFit: "contain" }} />
-        </span>
-      );
-    }
     return (
       <Image
         className={className}
         src={img.src}
         alt={img.alt || p.name}
-        width={480}
-        height={480}
+        width={800}
+        height={960}
         sizes={sizes}
-        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
       />
     );
   }

@@ -10,7 +10,7 @@ type Search = Promise<{ stage?: string; sort?: string }>;
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const { stage } = await searchParams;
   return isStage(stage)
-    ? { title: STAGES[stage].name, description: `${STAGES[stage].name} — ${STAGES[stage].line}. Care from Eka Organics.` }
+    ? { title: STAGES[stage].name, description: `${STAGES[stage].name} — ${STAGES[stage].line}. Care from Kira Organics.` }
     : { title: "Shop All Rituals" };
 }
 
@@ -37,8 +37,8 @@ export default async function Shop({ searchParams }: { searchParams: Search }) {
     <>
       <section className="page-hero"><div className="container">
         <div className="crumbs"><Link href="/">Home</Link> / {s ? <><Link href="/shop">Shop</Link> / {s.name}</> : "Shop"}</div>
-        <p className="eyebrow">— {s ? s.line : "Ayurvedic care for mother & child"} —</p>
-        <h1 className="h-lg">{s ? <em>{s.name}</em> : <>All <em>Rituals</em></>}</h1>
+        <p className="eyebrow">— {s ? s.line : "Botanical oils for women's rituals"} —</p>
+        <h1 className="h-lg">{s ? <em>{s.name}</em> : <>All <em>Oils</em></>}</h1>
       </div></section>
       <div className="container">
         <div className="toolbar">

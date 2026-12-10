@@ -9,10 +9,10 @@ const sans = Jost({ subsets: ["latin"], weight: ["300", "400", "500", "600"], va
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "Eka Organics — Ayurvedic Rituals for Every Chapter", template: "%s — Eka Organics" },
-  description: "Nabhi Ritual Oil for women 40+, belly oils, postpartum rituals and gentle baby care. Traditional inspiration, modern formulation, transparent ingredients.",
+  title: { default: "Kira Organics — Ayurvedic Rituals for Every Chapter", template: "%s — Kira Organics" },
+  description: "Kira Organics — Nabhi Kund Oil, Daily Ritual Body Oil and Postpartum Belly Oil. Botanical care for women's rituals.",
   icons: { icon: "/img/icon.png", apple: "/img/icon.png" },
-  openGraph: { siteName: "Eka Organics", images: ["/img/brand-taupe.png"], locale: "en_IN", type: "website" },
+  openGraph: { siteName: "Kira Organics", images: ["/img/products/nabhi-oil/hero.jpg"], locale: "en_IN", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#3D2F26" };
